@@ -3,7 +3,12 @@ import {reviewNames} from './cases.js';
 (() => {
     const modal = document.getElementById('review-modal'), image = document.getElementById('review-text-content'),
         close = document.getElementById('review-close');
-    const sources = Array.from(document.querySelectorAll('.review-card')).map((_, i) => document.querySelectorAll('.review-text-full')[i].textContent);
+    const sources = Array.from(document.querySelectorAll('.review-card')).map((_, i) =>
+        document.querySelectorAll('.review-text-full')[i].textContent
+            .replace(/\u00a0/g, ' ')
+            .replace(/\s*\r?\n\s*/g, ' ')
+            .replace(/[ \t]+/g, ' ')
+            .trim());
 
     function hide() {
         if (modal.open) modal.close();
