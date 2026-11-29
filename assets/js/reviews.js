@@ -1,0 +1,35 @@
+import {reviewNames} from './cases.js';
+
+(() => {
+    const modal = document.getElementById('review-modal'), image = document.getElementById('review-text-content'),
+        close = document.getElementById('review-close');
+    const sources = Array.from(document.querySelectorAll('.review-card')).map((_, i) => document.querySelectorAll('.review-text-full')[i].textContent);
+
+    function hide() {
+        if (modal.open) modal.close();
+        modal.removeAttribute('open');
+        image.textContent = '';
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-review]');
+        if (btn) {
+            e.preventDefault();
+            const i = Number(btn.dataset.review);
+            image.textContent = sources[i];
+            document.getElementById('review-modal-title').textContent = reviewNames[i];
+            if (typeof modal.showModal === 'function' && !modal.open) modal.showModal(); else modal.setAttribute('open', '');
+            document.body.style.overflow = 'hidden';
+            return;
+        }
+        if (e.target === close || close.contains(e.target) || e.target === modal) {
+            e.preventDefault();
+            hide();
+        }
+    });
+    modal.addEventListener('cancel', e => {
+        e.preventDefault();
+        hide()
+    });
+})();
