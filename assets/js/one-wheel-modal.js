@@ -1,60 +1,85 @@
 (() => {
-    const d = document.getElementById('ow-project-dialog'), f = d.querySelector('iframe');
-    const url = 'projects/one-wheel/index.html';
-    document.querySelectorAll('#one-wheel-case [data-ow]').forEach(b => b.addEventListener('click', () => {
-        f.src = url + (b.dataset.ow ? '#' + b.dataset.ow : '');
-        d.showModal();
-    }));
-    d.addEventListener('click', e => {
-        if (e.target === d) {
-            const r = d.getBoundingClientRect();
-            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
-        }
-    });
-})();
-document.getElementById('ow-project-dialog').addEventListener('close', e => {
-    e.target.querySelector('iframe').contentDocument?.querySelectorAll('video').forEach(video => video.pause());
-});
-(() => {
-    const f = document.querySelector('#ow-project-dialog iframe');
-    f.addEventListener('load', () => {
-        try {
-            const w = f.contentWindow, doc = f.contentDocument, id = w.location.hash.slice(1);
-            if (!['strategy', 'metrics'].includes(id)) return;
-            const el = doc.getElementById(id);
-            if (!el) return;
-            const nav = doc.querySelector('.nav');
-            const st = doc.createElement('style');
-            st.textContent = '#' + id + '{padding-top:22px!important;padding-bottom:22px!important} #' + id + ' .section-head{margin-bottom:14px!important} #' + id + ' .reveal{opacity:1!important;transform:none!important}';
-            doc.head.appendChild(st);
+    const dialog = document.getElementById('ow-project-dialog');
+    const content = document.getElementById('ow-project-content');
+    const triggers = [...document.querySelectorAll('#one-wheel-case [data-ow]')];
+    const closeButton = dialog.querySelector('.ow-modalbar button');
+    let loaded = false;
+    let previousFocus = null;
+    let savedScroll = null;
 
-            function fit() {
-                el.style.removeProperty('zoom');
-                const top = nav ? nav.getBoundingClientRect().height : 0;
-                const available = w.innerHeight - top - 12;
-                if (w.innerWidth >= 760 && available > 0) {
-                    const h = el.getBoundingClientRect().height;
-                    if (h > available) el.style.zoom = String(Math.min(1, available / h));
+    const assetUrl = path => new URL(`projects/one-wheel/${path}`, document.baseURI).href;
+
+    async function loadProject() {
+        if (loaded) return;
+        const html = await fetch(assetUrl('index.html')).then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+        });
+        const source = new DOMParser().parseFromString(html, 'text/html');
+        const css = await fetch(assetUrl('assets/css/styles.css')).then(response => response.text());
+        const style = document.createElement('style');
+        style.textContent = `@scope (#ow-project-content) { ${css} }`;
+        document.head.append(style);
+        content.replaceChildren(...[...source.body.children].filter(node => node.tagName !== 'SCRIPT'));
+        content.querySelectorAll('[src], [href]').forEach(node => {
+            ['src', 'href'].forEach(attribute => {
+                const value = node.getAttribute(attribute);
+                if (value && !value.startsWith('#') && !/^(https?:|mailto:|data:)/i.test(value)) {
+                    node.setAttribute(attribute, assetUrl(value));
                 }
-                const y = el.getBoundingClientRect().top + w.scrollY - top;
-                w.scrollTo({top: Math.max(0, y), behavior: 'instant'});
-            }
+            });
+        });
+        content.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+            const target = content.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            event.preventDefault();
+            target.scrollIntoView({behavior: 'smooth', block: 'start'});
+            history.replaceState(null, '', link.getAttribute('href'));
+        }));
+        const script = document.createElement('script');
+        script.src = assetUrl('assets/js/main.js');
+        script.onload = () => content.querySelector('#oneWheelTrailer')?.setAttribute('src', assetUrl('assets/videos/one-wheel-trailer.mp4'));
+        content.append(script);
+        loaded = true;
+        content.setAttribute('aria-busy', 'false');
+    }
 
-            w.requestAnimationFrame(() => w.requestAnimationFrame(fit));
-            doc.fonts?.ready.then(fit);
-            w.addEventListener('resize', fit);
-        } catch (e) {
-            console.warn('Project view fit', e);
-        }
+    function lockPage() {
+        savedScroll = {y: window.scrollY, x: window.scrollX, overflow: document.body.style.overflow};
+        document.body.style.overflow = 'hidden';
+    }
+
+    function restorePage() {
+        if (!savedScroll) return;
+        const {y, x, overflow} = savedScroll;
+        savedScroll = null;
+        document.body.style.overflow = overflow;
+        window.scrollTo({top: y, left: x, behavior: 'instant'});
+    }
+
+    async function openProject(button) {
+        previousFocus = button;
+        lockPage();
+        if (!dialog.open) dialog.showModal();
+        await loadProject();
+        const target = button.dataset.ow;
+        const section = target && content.querySelector(`#${CSS.escape(target)}`);
+        if (section) section.scrollIntoView({block: 'start'});
+        closeButton.focus();
+    }
+
+    triggers.forEach(button => button.addEventListener('click', () => openProject(button)));
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+        content.querySelectorAll('video').forEach(video => video.pause());
+        restorePage();
+        previousFocus?.focus();
     });
-})();
-(() => {
-    const d = document.getElementById('ow-trailer-dialog');
-    d.addEventListener('close', () => d.querySelector('video').pause());
-    d.addEventListener('click', e => {
-        if (e.target === d) {
-            const r = d.getBoundingClientRect();
-            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close()
-        }
-    })
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        dialog.close();
+    });
 })();

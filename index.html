@@ -349,11 +349,13 @@
 <a class="always-top" href="#home">↑ Наверх</a>
 
 
-<dialog aria-label="Материалы проекта Одно колесо" id="ow-project-dialog">
+<dialog aria-label="Материалы проекта Одно колесо" aria-modal="true" id="ow-project-dialog">
     <div class="ow-modalbar"><span>«Одно колесо» · материалы проекта</span>
-        <button onclick="document.getElementById('ow-project-dialog').close()" type="button">Закрыть ×</button>
+        <button aria-label="Закрыть кейс «Одно колесо»" type="button">Закрыть ×</button>
     </div>
-    <iframe title="Интерактивный проект школы Одно колесо"></iframe>
+    <div aria-busy="true" class="ow-project-content" id="ow-project-content">
+        <p class="ow-project-loading">Загрузка материалов проекта…</p>
+    </div>
 </dialog>
 <dialog aria-labelledby="ow-trailer-title" id="ow-trailer-dialog">
     <div class="ow-trailer-top"><h3 id="ow-trailer-title">Имиджевый ролик для школы «Одно колесо»</h3>

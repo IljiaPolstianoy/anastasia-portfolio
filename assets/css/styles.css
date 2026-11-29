@@ -5860,13 +5860,21 @@ section p, section li {
     cursor: pointer
 }
 
-#ow-project-dialog iframe {
-    display: block;
-    flex: 1;
+#ow-project-dialog .ow-project-content {
     min-height: 0;
-    width: 100%;
-    border: 0;
-    background: #15171d
+    flex: 1;
+    overflow: auto;
+    overflow-x: hidden;
+    background: #15171d;
+    color: #f5f2ee
+}
+
+#ow-project-dialog .ow-project-loading {
+    min-height: 50vh;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: #c8f36a
 }
 
 @media (max-width: 850px) {
