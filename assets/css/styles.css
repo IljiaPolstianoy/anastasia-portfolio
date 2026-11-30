@@ -6085,10 +6085,54 @@ body {
 
 /* Issue #1: keep mobile hero copy and CTA outside the portrait area. */
 @media (max-width: 760px) {
+    /* Keep the mobile masthead in normal flow; the previous fixed height let the
+       wrapped nav overflow and pushed the hero copy far below the viewport. */
+    .reference-top {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 14px 0 12px !important;
+        flex-wrap: wrap !important;
+        row-gap: 12px !important;
+    }
+
+    .reference-brand {
+        min-width: 0 !important;
+    }
+
+    .reference-brand > span {
+        font-size: 26px !important;
+    }
+
+    .reference-brand small {
+        font-size: 9px !important;
+        letter-spacing: .2em !important;
+        margin-top: 5px !important;
+    }
+
+    .reference-top-cta {
+        padding: 10px 14px !important;
+        font-size: 12px !important;
+    }
+
+    .reference-top-cta span {
+        margin-left: 8px !important;
+        font-size: 16px !important;
+    }
+
+    .reference-top .reference-nav {
+        flex: 0 0 100% !important;
+        gap: clamp(10px, 4vw, 18px) !important;
+        min-width: 0 !important;
+    }
+
     .reference-stage {
         height: auto !important;
         min-height: 0 !important;
-        padding-top: 150px !important;
+        padding-top: 0 !important;
+    }
+
+    .reference-word {
+        top: -20px !important;
     }
 
     .reference-intro {
@@ -6109,5 +6153,29 @@ body {
         max-height: none !important;
         margin: 24px auto 0 !important;
         transform: none !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .reference-brand > span {
+        font-size: 22px !important;
+    }
+
+    .reference-brand small {
+        font-size: 8px !important;
+        letter-spacing: .13em !important;
+    }
+
+    .reference-top-cta {
+        padding: 9px 10px !important;
+        font-size: 11px !important;
+    }
+
+    .reference-top-cta span {
+        margin-left: 5px !important;
+    }
+
+    .reference-top .reference-nav {
+        gap: 8px !important;
     }
 }
