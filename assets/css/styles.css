@@ -6294,13 +6294,15 @@ body {
         display: block;
         height: auto !important;
         min-height: 0 !important;
-        padding-top: 42px !important;
+        margin-top: 0 !important;
+        padding-top: 20px !important;
     }
 
-    .reference-word {
+    #home .reference-stage > .reference-word {
         top: 3px !important;
-        font-size: clamp(43px, 11.6vw, 58px) !important;
-        letter-spacing: -.09em !important;
+        font-size: clamp(42px, 11vw, 52px) !important;
+        letter-spacing: -.02em !important;
+        font-kerning: normal !important;
     }
 
     .reference-intro {
@@ -6340,14 +6342,17 @@ body {
     }
 
     .reference-person {
-        width: min(100%, 280px) !important;
+        width: min(100%, 240px) !important;
         height: auto !important;
         margin: 16px auto 0 !important;
     }
 
     .reference-services {
-        top: 48px !important;
-        right: 0;
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        width: max-content;
+        margin: 10px 0 0 auto;
         gap: 6px !important;
         font-size: 8px !important;
     }
@@ -6367,7 +6372,7 @@ body {
     }
 
     .reference-person {
-        width: min(100%, 250px) !important;
+        width: min(100%, 220px) !important;
         margin-top: 14px !important;
     }
 }
