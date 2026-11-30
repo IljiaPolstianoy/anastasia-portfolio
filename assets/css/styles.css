@@ -22,7 +22,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 75px
+    scroll-padding-top: 0
 }
 
 body {
@@ -817,7 +817,7 @@ dialog::backdrop {
 
 @media (max-width: 590px) {
     html {
-        scroll-padding-top: 66px
+        scroll-padding-top: 0
     }
 
     .wrap {

@@ -165,7 +165,7 @@ section{padding:94px 6vw;position:relative}.section-head{display:flex;align-item
   --purple:#b33cff;--purple-deep:#641a96;--lime:#d2ff3c;
   --white:#faf7f2;--muted:#c0b4cd;--line:rgba(190,92,255,.24);
 }
-html{scroll-padding-top:82px}
+html{scroll-padding-top:0}
 body{
   background:
     radial-gradient(ellipse at 10% 12%,rgba(126,35,183,.13),transparent 30%),

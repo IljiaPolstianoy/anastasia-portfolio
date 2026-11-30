@@ -13,3 +13,13 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
 
 document.getElementById("oneWheelTrailer")?.setAttribute("src", "assets/videos/one-wheel-trailer.mp4");
+
+document.querySelectorAll('.navlinks a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    history.replaceState(null, '', link.getAttribute('href'));
+    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    document.getElementById('navlinks')?.classList.remove('open');
+}));
