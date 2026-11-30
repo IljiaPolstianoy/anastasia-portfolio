@@ -6219,6 +6219,10 @@ body {
     margin-left: 15px;
 }
 
+.reference-copy {
+    display: contents;
+}
+
 @media (max-width: 760px) {
     .reference-top {
         height: auto !important;
@@ -6295,7 +6299,7 @@ body {
         height: auto !important;
         min-height: 0 !important;
         margin-top: 0 !important;
-        padding-top: 20px !important;
+        padding-top: 8px !important;
     }
 
     #home .reference-stage > .reference-word {
@@ -6315,6 +6319,11 @@ body {
         margin: 0 !important;
     }
 
+    .reference-copy {
+        display: block;
+        min-width: 0;
+    }
+
     .reference-intro h2 {
         grid-column: 1 / -1;
         font-size: clamp(21px, 5.9vw, 28px) !important;
@@ -6331,6 +6340,7 @@ body {
 
     .reference-intro a {
         justify-self: end;
+        align-self: center;
         gap: 8px;
         padding: 10px 12px;
         font-size: clamp(10px, 2.8vw, 12px);
@@ -6341,10 +6351,24 @@ body {
         font-size: 17px;
     }
 
+    .reference-portrait-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        column-gap: 10px;
+        margin-top: 16px;
+        position: relative;
+        z-index: 3;
+    }
+
     .reference-person {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
         width: min(100%, 240px) !important;
         height: auto !important;
-        margin: 16px auto 0 !important;
+        margin: 0 auto !important;
+        transform: none !important;
     }
 
     .reference-services {
@@ -6352,7 +6376,7 @@ body {
         top: auto !important;
         right: auto !important;
         width: max-content;
-        margin: 10px 0 0 auto;
+        margin: 12px 0 0;
         gap: 6px !important;
         font-size: 8px !important;
     }
@@ -6360,7 +6384,7 @@ body {
 
 @media (max-width: 360px) {
     .reference-stage {
-        padding-top: 38px !important;
+        padding-top: 24px !important;
     }
 
     .reference-intro {
@@ -6373,7 +6397,12 @@ body {
 
     .reference-person {
         width: min(100%, 220px) !important;
-        margin-top: 14px !important;
+    }
+}
+
+@media (min-width: 761px) {
+    .reference-portrait-row {
+        display: contents;
     }
 }
 
