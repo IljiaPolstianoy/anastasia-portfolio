@@ -191,7 +191,7 @@
                     <h3>Имиджевый ролик для школы «Одно колесо»</h3>
                     <p>Создала видеоролик для знакомства аудитории со школой и передачи атмосферы активного спорта.</p>
                     <small>Авторская работа · 38 секунд</small></div>
-                <button class="ow-trailer-open" onclick="document.getElementById('ow-trailer-dialog').showModal()"
+                <button class="ow-trailer-open" id="ow-trailer-open"
                         type="button">▶ Смотреть ролик
                 </button>
             </div>
@@ -349,7 +349,7 @@
 </dialog>
 <dialog aria-labelledby="ow-trailer-title" id="ow-trailer-dialog">
     <div class="ow-trailer-top"><h3 id="ow-trailer-title">Имиджевый ролик для школы «Одно колесо»</h3>
-        <button aria-label="Закрыть видео" onclick="this.closest('dialog').close()" type="button">✕</button>
+        <button aria-label="Закрыть видео" id="ow-trailer-close" type="button">✕</button>
     </div>
     <video aria-label="Видеоролик для школы Одно колесо" controls playsinline preload="metadata">
         <source src="assets/videos/one-wheel-video.mp4" type="video/mp4">

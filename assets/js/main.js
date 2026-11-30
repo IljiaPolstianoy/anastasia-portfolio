@@ -17,6 +17,15 @@ document.getElementById('watch').onclick = () => {
 };
 document.getElementById('video-close').onclick = () => vd.close();
 vd.addEventListener('close', () => vd.querySelector('video').pause());
+const owTrailerDialog = document.getElementById('ow-trailer-dialog');
+const owTrailerVideo = owTrailerDialog.querySelector('video');
+document.getElementById('ow-trailer-open').onclick = () => {
+    owTrailerDialog.showModal();
+    owTrailerVideo.play().catch(() => {
+    });
+};
+document.getElementById('ow-trailer-close').onclick = () => owTrailerDialog.close();
+owTrailerDialog.addEventListener('close', () => owTrailerVideo.pause());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
     if (e.target === d) d.close()
 }));
