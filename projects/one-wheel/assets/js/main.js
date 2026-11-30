@@ -20,6 +20,11 @@ document.querySelectorAll('.navlinks a[href^="#"]').forEach(link => link.addEven
     if (!target) return;
     event.preventDefault();
     history.replaceState(null, '', link.getAttribute('href'));
-    window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY, behavior: 'smooth'});
-    document.getElementById('navlinks')?.classList.remove('open');
+    const nav = document.querySelector('.nav');
+    nav?.querySelector('#navlinks')?.classList.remove('open');
+    requestAnimationFrame(() => {
+        const headerBottom = nav?.getBoundingClientRect().bottom ?? 0;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerBottom;
+        window.scrollTo({top: Math.max(0, targetTop), behavior: 'smooth'});
+    });
 }));
