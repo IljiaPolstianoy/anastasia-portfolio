@@ -2809,7 +2809,7 @@ html.modal-scroll-locked {
 
 @media (min-width: 761px) {
     #home .reference-stage > .reference-word {
-        font-size: clamp(38px, 4.1665vw, 60px) !important;
+        font-size: clamp(45.6px, 5vw, 72px) !important;
         letter-spacing: -.02em !important;
     }
 }
