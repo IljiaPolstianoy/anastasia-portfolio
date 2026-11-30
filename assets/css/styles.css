@@ -2807,6 +2807,12 @@ html.modal-scroll-locked {
     }
 }
 
+@media (min-width: 761px) {
+    #home .reference-stage > .reference-word {
+        letter-spacing: -.02em !important;
+    }
+}
+
 @media (max-width: 400px) {
     .reference-stage {
         height: 625px
