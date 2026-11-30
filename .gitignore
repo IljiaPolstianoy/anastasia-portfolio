@@ -38,6 +38,7 @@ build/
 ### Mac OS ###
 .DS_Store
 backup/
+/artifacts/
 
 # Static site repository: local IDE and unused Java template
 .idea/
