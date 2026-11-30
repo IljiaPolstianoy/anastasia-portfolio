@@ -2809,6 +2809,7 @@ html.modal-scroll-locked {
 
 @media (min-width: 761px) {
     #home .reference-stage > .reference-word {
+        font-size: clamp(76px, 8.333vw, 120px) !important;
         letter-spacing: -.02em !important;
     }
 }
