@@ -20,6 +20,6 @@ document.querySelectorAll('.navlinks a[href^="#"]').forEach(link => link.addEven
     if (!target) return;
     event.preventDefault();
     history.replaceState(null, '', link.getAttribute('href'));
-    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY, behavior: 'smooth'});
     document.getElementById('navlinks')?.classList.remove('open');
 }));
