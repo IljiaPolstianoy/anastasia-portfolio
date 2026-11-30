@@ -2775,6 +2775,23 @@ html.modal-scroll-locked {
     overscroll-behavior: contain;
 }
 
+@media (min-width: 761px) {
+    .reference-top .reference-nav {
+        gap: clamp(14px, 2.2vw, 32px);
+    }
+
+    .reference-top .reference-nav > a:not(.reference-nav-cta) {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .reference-top .reference-top-cta {
+        padding: 14px 26px;
+        font-size: 15px;
+        line-height: 1.3;
+    }
+}
+
 @media (max-width: 400px) {
     .reference-stage {
         height: 625px
