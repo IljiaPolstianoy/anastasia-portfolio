@@ -6418,3 +6418,20 @@ body {
         display: none;
     }
 }
+
+/* Issue #13: size the video dialog to its content on small viewports. */
+@media (max-width: 760px) {
+    #video-dialog {
+        height: fit-content !important;
+        max-height: calc(100dvh - 32px) !important;
+        overflow: auto !important;
+        margin: auto !important;
+    }
+
+    #video-dialog video {
+        height: auto !important;
+        max-height: calc(100dvh - 110px) !important;
+        aspect-ratio: 16 / 9 !important;
+        object-fit: contain !important;
+    }
+}
