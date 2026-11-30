@@ -6299,7 +6299,7 @@ body {
         height: auto !important;
         min-height: 0 !important;
         margin-top: 0 !important;
-        padding-top: 8px !important;
+        padding-top: 0 !important;
     }
 
     #home .reference-stage > .reference-word {
@@ -6362,8 +6362,11 @@ body {
     }
 
     .reference-person {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: center;
         position: relative !important;
-        left: auto !important;
+        left: calc((100vw - 100% - 32px) / 2) !important;
         bottom: auto !important;
         width: min(100%, 240px) !important;
         height: auto !important;
@@ -6372,6 +6375,10 @@ body {
     }
 
     .reference-services {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        z-index: 4;
         position: relative !important;
         top: auto !important;
         right: auto !important;
@@ -6384,7 +6391,7 @@ body {
 
 @media (max-width: 360px) {
     .reference-stage {
-        padding-top: 24px !important;
+        padding-top: 16px !important;
     }
 
     .reference-intro {
