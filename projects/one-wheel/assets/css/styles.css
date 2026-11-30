@@ -490,7 +490,7 @@ footer,.footer{background:#050409;border-top:1px solid #d02cff}
 /* FIX: показываем утверждённую обложку первого экрана */
 .hero{min-height:0!important;display:block!important;padding:70px 0 0!important;overflow:hidden!important;background:linear-gradient(180deg,#08050d,#100819 82%,#09060f)!important}
 .hero-cover-frame{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;position:relative!important;overflow:hidden!important;background:#08050d!important;z-index:1!important}
-.hero-cover-frame .hero-cover{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important}
+.hero-cover-frame .hero-cover{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:16/9!important;object-fit:contain!important;object-position:center!important}
 .hero:after{display:none!important}
 @media(max-width:700px){.hero{padding-top:62px!important}.hero-cover-frame .hero-cover{width:100%!important;height:auto!important}}
 
