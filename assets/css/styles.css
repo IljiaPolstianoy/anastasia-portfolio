@@ -3696,7 +3696,7 @@ html.modal-scroll-locked {
 
 #video-dialog {
     width: min(94vw, 1100px, calc((90dvh - 64px) * 16 / 9)) !important;
-    height: auto !important;
+    height: fit-content !important;
     min-height: 0 !important;
     max-height: 95dvh !important;
     overflow: hidden !important;
