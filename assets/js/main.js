@@ -9,6 +9,26 @@ document.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => {
     document.getElementById('skill-title').textContent = s[0];
     document.getElementById('skill-text').textContent = s[1]
 });
+
+(() => {
+    const toggle = document.querySelector('.reference-menu-toggle');
+    const menu = document.getElementById('reference-nav');
+    if (!toggle || !menu) return;
+
+    const setOpen = open => {
+        menu.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    };
+
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setOpen(false);
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', () => setOpen(false));
+})();
+
 const vd = document.getElementById('video-dialog');
 document.getElementById('watch').onclick = () => {
     vd.showModal();

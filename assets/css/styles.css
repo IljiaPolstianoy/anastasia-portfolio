@@ -6179,3 +6179,201 @@ body {
         gap: 8px !important;
     }
 }
+
+/* Mobile stage 1.1: compact navigation and a two-column intro action row. */
+.reference-menu-toggle {
+    display: none;
+    border: 1px solid #967A68;
+    border-radius: 10px;
+    background: transparent;
+    color: #403834;
+    padding: 9px 10px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.reference-menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px auto;
+    background: currentColor;
+}
+
+.reference-menu-toggle:focus-visible,
+.reference-nav a:focus-visible {
+    outline: 2px solid #806653;
+    outline-offset: 3px;
+}
+
+.reference-nav-cta {
+    border-radius: 30px;
+    background: #806653;
+    color: #fff !important;
+    padding: 13px 24px;
+    font-size: 14px !important;
+}
+
+.reference-nav-cta span {
+    font-size: 20px;
+    margin-left: 15px;
+}
+
+@media (max-width: 760px) {
+    .reference-top {
+        height: auto !important;
+        min-height: 74px !important;
+        padding: 12px 0 !important;
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+    }
+
+    .reference-brand > span {
+        font-size: clamp(22px, 6.4vw, 26px) !important;
+    }
+
+    .reference-brand small {
+        font-size: clamp(7px, 2.1vw, 9px) !important;
+        letter-spacing: .14em !important;
+    }
+
+    .reference-menu-toggle {
+        display: block;
+        margin-left: auto;
+        flex: 0 0 44px;
+    }
+
+    .reference-top-cta {
+        display: none;
+    }
+
+    .reference-nav {
+        display: none !important;
+        position: absolute;
+        z-index: 20;
+        top: calc(100% - 1px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0 !important;
+        padding: 8px 16px 12px;
+        background: #f6eee8;
+        border: 1px solid #c9b4a5;
+        border-top: 0;
+        box-shadow: 0 12px 22px #6b504126;
+    }
+
+    .reference-nav.is-open {
+        display: flex !important;
+    }
+
+    .reference-nav a {
+        display: block;
+        padding: 11px 4px;
+        font-size: 13px !important;
+        border-bottom: 1px solid #d9c8bc;
+    }
+
+    .reference-nav a:last-child {
+        border-bottom: 0;
+    }
+
+    .reference-nav-cta {
+        margin-top: 4px;
+        padding: 11px 14px !important;
+        text-align: center;
+    }
+
+    .reference-nav-cta span {
+        font-size: 16px;
+        margin-left: 7px;
+    }
+
+    .reference-stage {
+        display: block;
+        height: auto !important;
+        min-height: 0 !important;
+        padding-top: 42px !important;
+    }
+
+    .reference-word {
+        top: 3px !important;
+        font-size: clamp(43px, 11.6vw, 58px) !important;
+        letter-spacing: -.09em !important;
+    }
+
+    .reference-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 10px;
+        max-width: none !important;
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .reference-intro h2 {
+        grid-column: 1 / -1;
+        font-size: clamp(21px, 5.9vw, 28px) !important;
+        line-height: 1.1 !important;
+        margin: 0 0 10px !important;
+    }
+
+    .reference-intro p {
+        margin: 0 !important;
+        padding-left: 9px;
+        font-size: clamp(10px, 2.8vw, 12px) !important;
+        line-height: 1.45 !important;
+    }
+
+    .reference-intro a {
+        justify-self: end;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: clamp(10px, 2.8vw, 12px);
+        white-space: nowrap;
+    }
+
+    .reference-intro a span {
+        font-size: 17px;
+    }
+
+    .reference-person {
+        width: min(100%, 280px) !important;
+        height: auto !important;
+        margin: 16px auto 0 !important;
+    }
+
+    .reference-services {
+        top: 48px !important;
+        right: 0;
+        gap: 6px !important;
+        font-size: 8px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .reference-stage {
+        padding-top: 38px !important;
+    }
+
+    .reference-intro {
+        column-gap: 6px;
+    }
+
+    .reference-intro a {
+        padding-inline: 9px;
+    }
+
+    .reference-person {
+        width: min(100%, 250px) !important;
+        margin-top: 14px !important;
+    }
+}
+
+@media (min-width: 761px) {
+    .reference-nav-cta {
+        display: none;
+    }
+}
