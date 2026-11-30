@@ -2765,6 +2765,16 @@ dialog {
     }
 }
 
+/* Keep touch overscroll inside homepage dialogs while the shared scroll lock is active. */
+html.modal-scroll-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+#case-dialog, #lightbox, #video-dialog, #review-modal, #ow-trailer-dialog {
+    overscroll-behavior: contain;
+}
+
 @media (max-width: 400px) {
     .reference-stage {
         height: 625px

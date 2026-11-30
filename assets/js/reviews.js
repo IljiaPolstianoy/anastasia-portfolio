@@ -14,7 +14,7 @@ import {reviewNames} from './cases.js';
         if (modal.open) modal.close();
         modal.removeAttribute('open');
         image.textContent = '';
-        document.body.style.overflow = '';
+        window.homepageDialogScrollLock.unlock(modal);
     }
 
     document.addEventListener('click', e => {
@@ -24,8 +24,8 @@ import {reviewNames} from './cases.js';
             const i = Number(btn.dataset.review);
             image.textContent = sources[i];
             document.getElementById('review-modal-title').textContent = reviewNames[i];
+            window.homepageDialogScrollLock.lock(modal);
             if (typeof modal.showModal === 'function' && !modal.open) modal.showModal(); else modal.setAttribute('open', '');
-            document.body.style.overflow = 'hidden';
             return;
         }
         if (e.target === close || close.contains(e.target) || e.target === modal) {
