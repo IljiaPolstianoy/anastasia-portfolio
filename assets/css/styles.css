@@ -2781,13 +2781,13 @@ html.modal-scroll-locked {
     }
 
     .reference-top .reference-nav > a:not(.reference-nav-cta) {
-        font-size: clamp(15px, 2vw, 23px);
+        font-size: clamp(12px, 1.6vw, 18.4px);
         line-height: 1.15;
     }
 
     .reference-top .reference-top-cta {
-        padding: clamp(14px, 1.6vw, 16px) clamp(22px, 2.4vw, 28px);
-        font-size: clamp(15px, 2vw, 23px);
+        padding: clamp(11px, 1.28vw, 12.8px) clamp(18px, 1.92vw, 22.4px);
+        font-size: clamp(12px, 1.6vw, 18.4px);
         line-height: 1.15;
     }
 }
@@ -2799,11 +2799,11 @@ html.modal-scroll-locked {
 
     .reference-top .reference-nav > a:not(.reference-nav-cta),
     .reference-top .reference-top-cta {
-        font-size: 26px;
+        font-size: 21px;
     }
 
     .reference-top .reference-top-cta {
-        padding: 16px 28px;
+        padding: 13px 22px;
     }
 }
 
