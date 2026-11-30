@@ -5948,6 +5948,23 @@ body {
     border-color: #604535 !important
 }
 
+/* Issue #6: keep the warm editorial palette while meeting WCAG AA text contrast. */
+.process article > b {
+    color: #765744 !important
+}
+
+#one-wheel-case .ow-kicker {
+    color: #765744 !important
+}
+
+.review-heading > p {
+    color: #765744 !important
+}
+
+.contact-note {
+    color: #66584e !important
+}
+
 #one-wheel-case .ow-trailer.ow-trailer-compact {
     grid-template-columns:minmax(0, 1fr) auto;
     gap: 18px;
