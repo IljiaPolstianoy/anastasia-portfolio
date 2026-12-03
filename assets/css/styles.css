@@ -2807,12 +2807,12 @@ html.modal-scroll-locked {
     }
 }
 
-@media (min-width: 761px) {
+/*@media (min-width: 761px) {
     #home .reference-stage > .reference-word {
         font-size: clamp(38px, 4.1665vw, 60px) !important;
         letter-spacing: -.02em !important;
     }
-}
+}*/
 
 @media (max-width: 400px) {
     .reference-stage {
