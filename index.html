@@ -13,7 +13,7 @@
     <meta property="og:description" content="Портфолио контент-маркетолога Анастасии: профессиональный подход, реальные публикации, кейсы и контакты.">
     <meta property="og:image" content="https://iljiapolstianoy.github.io/anastasia-portfolio/assets/images/image-16.jpg">
     <meta property="og:image:alt" content="Портрет Анастасии">
-    <link href="assets/css/styles.css" rel="stylesheet">
+    <link href="assets/css/styles.css?v=issue-19-1" rel="stylesheet">
     <link href="assets/images/favicon.svg" rel="icon" type="image/svg+xml">
 </head>
 <body>
@@ -22,20 +22,33 @@
         <div class="reference-hero">
             <div class="reference-top">
                 <div class="reference-brand"><span>Анастасия</span><small>КОНТЕНТ-МАРКЕТОЛОГ</small></div>
-                <nav aria-label="Разделы портфолио" class="reference-nav"><a href="#about">Обо мне</a><a href="#skills">Услуги</a><a
-                        href="#projects">Кейсы</a><a href="#feedback">Отзывы</a></nav>
-                <a class="reference-top-cta" href="#contact">Обсудить проект <span>↗</span></a></div>
+                <button aria-controls="reference-nav" aria-expanded="false" aria-label="Открыть меню" class="reference-menu-toggle" type="button">
+                    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+                </button>
+                <nav aria-label="Разделы портфолио" class="reference-nav" id="reference-nav">
+                    <a href="#about">Обо мне</a><a href="#skills">Услуги</a><a href="#projects">Кейсы</a><a href="#feedback">Отзывы</a>
+                    <a class="reference-nav-cta" href="#contact">Обсудить проект <span>↗</span></a>
+                </nav>
+                <a class="reference-top-cta" href="#contact">Обсудить проект <span>↗</span></a>
+            </div>
             <div class="reference-stage">
                 <h1 class="reference-word">ПОРТФОЛИО</h1>
                 <div aria-hidden="true" class="reference-rings"></div>
                 <span aria-hidden="true" class="reference-spark">✦</span>
-                <div class="reference-intro"><h2>Создаю контент,<br/>который решает<br/>бизнес-задачи</h2>
-                    <p>Стратегия · Контент · Упаковка<br/>Продвижение · Аналитика</p><a href="#projects">Посмотреть
-                        кейсы <span>→</span></a></div>
-                <img alt="Оригинальная фотография Анастасии в бежевом жилете, с удалённым фоном"
-                     class="reference-person" decoding="async" fetchpriority="high" src="assets/images/image-01-hero.webp"/>
-                <div class="reference-services">
-                    <span>СМЫСЛ</span><span>СТИЛЬ</span><span>ДОВЕРИЕ</span><span>РЕЗУЛЬТАТ</span></div>
+                <div class="reference-intro">
+                    <div class="reference-copy">
+                        <h2>Создаю контент,<br/>который решает<br/>бизнес-задачи</h2>
+                        <p>Стратегия · Контент · Упаковка<br/>Продвижение · Аналитика</p>
+                    </div>
+                    <a href="#projects">Посмотреть кейсы <span>→</span></a>
+                </div>
+                <div class="reference-portrait-row">
+                    <img alt="Оригинальная фотография Анастасии в бежевом жилете, с удалённым фоном"
+                         class="reference-person" decoding="async" fetchpriority="high" src="assets/images/image-01-hero.webp"/>
+                    <div class="reference-services">
+                        <span>СМЫСЛ</span><span>СТИЛЬ</span><span>ДОВЕРИЕ</span><span>РЕЗУЛЬТАТ</span>
+                    </div>
+                </div>
             </div>
             <div class="reference-benefits">
                 <div><span class="reference-icon">◎</span>
@@ -338,7 +351,7 @@
         <button aria-label="Закрыть" class="close" id="lightbox-close">×</button>
     </div>
     <img alt="Увеличенный скриншот проекта" id="large-image"/></dialog>
-<script src="assets/js/main.js" type="module"></script>
+<script src="assets/js/main.js?v=issue-15" type="module"></script>
 <dialog aria-label="Полный отзыв заказчика" id="review-modal">
     <div class="review-modal-bar"><strong id="review-modal-title">Отзыв</strong>
         <button aria-label="Закрыть отзыв" id="review-close"

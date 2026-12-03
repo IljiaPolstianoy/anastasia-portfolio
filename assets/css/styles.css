@@ -2765,6 +2765,55 @@ dialog {
     }
 }
 
+/* Keep touch overscroll inside homepage dialogs while the shared scroll lock is active. */
+html.modal-scroll-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+#case-dialog, #lightbox, #video-dialog, #review-modal, #ow-trailer-dialog {
+    overscroll-behavior: contain;
+}
+
+@media (min-width: 761px) {
+    .reference-top .reference-nav {
+        gap: clamp(14px, 2.2vw, 32px);
+    }
+
+    .reference-top .reference-nav > a:not(.reference-nav-cta) {
+        font-size: clamp(12px, 1.6vw, 18.4px);
+        line-height: 1.15;
+    }
+
+    .reference-top .reference-top-cta {
+        padding: clamp(11px, 1.28vw, 12.8px) clamp(18px, 1.92vw, 22.4px);
+        font-size: clamp(12px, 1.6vw, 18.4px);
+        line-height: 1.15;
+    }
+}
+
+@media (min-width: 1200px) {
+    .reference-top .reference-nav {
+        gap: 24px;
+    }
+
+    .reference-top .reference-nav > a:not(.reference-nav-cta),
+    .reference-top .reference-top-cta {
+        font-size: 21px;
+    }
+
+    .reference-top .reference-top-cta {
+        padding: 13px 22px;
+    }
+}
+
+/*@media (min-width: 761px) {
+    #home .reference-stage > .reference-word {
+        font-size: clamp(38px, 4.1665vw, 60px) !important;
+        letter-spacing: -.02em !important;
+    }
+}*/
+
 @media (max-width: 400px) {
     .reference-stage {
         height: 625px
@@ -3647,7 +3696,7 @@ dialog {
 
 #video-dialog {
     width: min(94vw, 1100px, calc((90dvh - 64px) * 16 / 9)) !important;
-    height: auto !important;
+    height: fit-content !important;
     min-height: 0 !important;
     max-height: 95dvh !important;
     overflow: hidden !important;
@@ -6083,12 +6132,64 @@ body {
     }
 }
 
+/* Issue #17: let desktop sections follow their content instead of filling the viewport. */
+@media (min-width: 851px) {
+    body section[id]:is(#approach, #skills, #projects, #one-wheel-case, #feedback, #blog, #about, #contact) {
+        min-height: 0 !important;
+        justify-content: flex-start !important;
+    }
+}
+
 /* Issue #1: keep mobile hero copy and CTA outside the portrait area. */
 @media (max-width: 760px) {
+    /* Keep the mobile masthead in normal flow; the previous fixed height let the
+       wrapped nav overflow and pushed the hero copy far below the viewport. */
+    .reference-top {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 14px 0 12px !important;
+        flex-wrap: wrap !important;
+        row-gap: 12px !important;
+    }
+
+    .reference-brand {
+        min-width: 0 !important;
+    }
+
+    .reference-brand > span {
+        font-size: 26px !important;
+    }
+
+    .reference-brand small {
+        font-size: 9px !important;
+        letter-spacing: .2em !important;
+        margin-top: 5px !important;
+    }
+
+    .reference-top-cta {
+        padding: 10px 14px !important;
+        font-size: 12px !important;
+    }
+
+    .reference-top-cta span {
+        margin-left: 8px !important;
+        font-size: 16px !important;
+    }
+
+    .reference-top .reference-nav {
+        flex: 0 0 100% !important;
+        gap: clamp(10px, 4vw, 18px) !important;
+        min-width: 0 !important;
+    }
+
     .reference-stage {
         height: auto !important;
         min-height: 0 !important;
-        padding-top: 150px !important;
+        padding-top: 0 !important;
+    }
+
+    .reference-word {
+        top: -20px !important;
     }
 
     .reference-intro {
@@ -6109,5 +6210,285 @@ body {
         max-height: none !important;
         margin: 24px auto 0 !important;
         transform: none !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .reference-brand > span {
+        font-size: 22px !important;
+    }
+
+    .reference-brand small {
+        font-size: 8px !important;
+        letter-spacing: .13em !important;
+    }
+
+    .reference-top-cta {
+        padding: 9px 10px !important;
+        font-size: 11px !important;
+    }
+
+    .reference-top-cta span {
+        margin-left: 5px !important;
+    }
+
+    .reference-top .reference-nav {
+        gap: 8px !important;
+    }
+}
+
+/* Mobile stage 1.1: compact navigation and a two-column intro action row. */
+.reference-menu-toggle {
+    display: none;
+    border: 1px solid #967A68;
+    border-radius: 10px;
+    background: transparent;
+    color: #403834;
+    padding: 9px 10px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.reference-menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px auto;
+    background: currentColor;
+}
+
+.reference-menu-toggle:focus-visible,
+.reference-nav a:focus-visible {
+    outline: 2px solid #806653;
+    outline-offset: 3px;
+}
+
+.reference-nav-cta {
+    border-radius: 30px;
+    background: #806653;
+    color: #fff !important;
+    padding: 13px 24px;
+    font-size: 14px !important;
+}
+
+.reference-nav-cta span {
+    font-size: 20px;
+    margin-left: 15px;
+}
+
+.reference-copy {
+    display: contents;
+}
+
+@media (max-width: 760px) {
+    .reference-top {
+        height: auto !important;
+        min-height: 74px !important;
+        padding: 12px 0 !important;
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+    }
+
+    .reference-brand > span {
+        font-size: clamp(22px, 6.4vw, 26px) !important;
+    }
+
+    .reference-brand small {
+        font-size: clamp(7px, 2.1vw, 9px) !important;
+        letter-spacing: .14em !important;
+    }
+
+    .reference-menu-toggle {
+        display: block;
+        margin-left: auto;
+        flex: 0 0 44px;
+    }
+
+    .reference-top-cta {
+        display: none;
+    }
+
+    .reference-nav {
+        display: none !important;
+        position: absolute;
+        z-index: 20;
+        top: calc(100% - 1px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0 !important;
+        padding: 8px 16px 12px;
+        background: #f6eee8;
+        border: 1px solid #c9b4a5;
+        border-top: 0;
+        box-shadow: 0 12px 22px #6b504126;
+    }
+
+    .reference-nav.is-open {
+        display: flex !important;
+    }
+
+    .reference-nav a {
+        display: block;
+        padding: 11px 4px;
+        font-size: 13px !important;
+        border-bottom: 1px solid #d9c8bc;
+    }
+
+    .reference-nav a:last-child {
+        border-bottom: 0;
+    }
+
+    .reference-nav-cta {
+        margin-top: 4px;
+        padding: 11px 14px !important;
+        text-align: center;
+    }
+
+    .reference-nav-cta span {
+        font-size: 16px;
+        margin-left: 7px;
+    }
+
+    .reference-stage {
+        display: block;
+        height: auto !important;
+        min-height: 0 !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    #home .reference-stage > .reference-word {
+        top: 3px !important;
+        font-size: clamp(42px, 11vw, 52px) !important;
+        letter-spacing: -.02em !important;
+        font-kerning: normal !important;
+    }
+
+    .reference-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 10px;
+        max-width: none !important;
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .reference-copy {
+        display: block;
+        min-width: 0;
+    }
+
+    .reference-intro h2 {
+        grid-column: 1 / -1;
+        font-size: clamp(21px, 5.9vw, 28px) !important;
+        line-height: 1.1 !important;
+        margin: 0 0 10px !important;
+    }
+
+    .reference-intro p {
+        margin: 0 !important;
+        padding-left: 9px;
+        font-size: clamp(10px, 2.8vw, 12px) !important;
+        line-height: 1.45 !important;
+    }
+
+    .reference-intro a {
+        justify-self: end;
+        align-self: center;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: clamp(10px, 2.8vw, 12px);
+        white-space: nowrap;
+    }
+
+    .reference-intro a span {
+        font-size: 17px;
+    }
+
+    .reference-portrait-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        column-gap: 10px;
+        margin-top: 16px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .reference-person {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: center;
+        position: relative !important;
+        left: calc((100vw - 100% - 32px) / 2) !important;
+        bottom: auto !important;
+        width: min(100%, 240px) !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        transform: none !important;
+    }
+
+    .reference-services {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        z-index: 4;
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        width: max-content;
+        margin: 12px 0 0;
+        gap: 6px !important;
+        font-size: 8px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .reference-stage {
+        padding-top: 16px !important;
+    }
+
+    .reference-intro {
+        column-gap: 6px;
+    }
+
+    .reference-intro a {
+        padding-inline: 9px;
+    }
+
+    .reference-person {
+        width: min(100%, 220px) !important;
+    }
+}
+
+@media (min-width: 761px) {
+    .reference-portrait-row {
+        display: contents;
+    }
+}
+
+@media (min-width: 761px) {
+    .reference-nav-cta {
+        display: none;
+    }
+}
+
+/* Issue #13: size the video dialog to its content on small viewports. */
+@media (max-width: 760px) {
+    #video-dialog {
+        height: fit-content !important;
+        max-height: calc(100dvh - 32px) !important;
+        overflow: auto !important;
+        margin: auto !important;
+    }
+
+    #video-dialog video {
+        height: auto !important;
+        max-height: calc(100dvh - 110px) !important;
+        aspect-ratio: 16 / 9 !important;
+        object-fit: contain !important;
     }
 }

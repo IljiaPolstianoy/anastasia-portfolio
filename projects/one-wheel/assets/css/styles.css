@@ -507,6 +507,17 @@ footer,.footer{background:#050409;border-top:1px solid #d02cff}
 @media(max-width:900px){#team .team-grid-v11{grid-template-columns:repeat(2,minmax(0,1fr))}#team .team-card:nth-child(1),#team .team-card:nth-child(2){grid-column:span 1;display:flex;min-height:0}#team .team-card:nth-child(1) .team-card-photo,#team .team-card:nth-child(2) .team-card-photo{height:260px}#team .team-card:nth-child(n+3){grid-column:span 1}}
 @media(max-width:600px){.hero{min-height:640px;padding:120px 5vw 45px}.hero:after{background:linear-gradient(0deg,rgba(6,4,11,.96),rgba(6,4,11,.25))}#team .team-grid-v11{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#team .team-card:nth-child(1),#team .team-card:nth-child(2){display:flex}#team .team-card:nth-child(1) .team-card-photo,#team .team-card:nth-child(2) .team-card-photo{height:190px;min-height:190px}#team .team-card:nth-child(n+3) .team-card-photo{height:140px;min-height:140px}#team .team-card-content{padding:10px}#team .team-card-content h3{font-size:15px}}
 
+/* Issue #14: show every coach portrait at its natural aspect ratio on phones. */
+@media(max-width:600px){
+  #team .team-grid-v11{grid-template-columns:1fr;gap:16px}
+  #team .team-card,#team .team-card:nth-child(1),#team .team-card:nth-child(2){display:flex;flex-direction:column;min-height:0}
+  #team .team-card-photo,#team .team-card:nth-child(1) .team-card-photo,#team .team-card:nth-child(2) .team-card-photo,#team .team-card:nth-child(n+3) .team-card-photo{width:100%;height:auto;min-height:0;padding:0;aspect-ratio:auto}
+  #team .team-card-photo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;display:block}
+  #team .team-card-content,#team .team-card:nth-child(1) .team-card-content,#team .team-card:nth-child(2) .team-card-content{padding:16px;min-height:0}
+  #team .team-card-content h3{font-size:20px}
+  #team .team-card-content p{display:block}
+}
+
 
 
 /* FIX: показываем утверждённую обложку первого экрана */

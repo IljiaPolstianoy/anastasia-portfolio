@@ -17,6 +17,7 @@ document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click'
         im.alt = 'Материал проекта — скриншот ' + (i + 1);
         im.addEventListener('click', () => {
             document.getElementById('large-image').src = shots[i];
+            window.homepageDialogScrollLock.lock(document.getElementById('lightbox'));
             document.getElementById('lightbox').showModal()
         });
         gallery.append(im)
@@ -32,6 +33,7 @@ document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click'
         a.textContent = 'Открыть опубликованный пост ↗';
         link.append(a)
     }
+    window.homepageDialogScrollLock.lock(caseDialog);
     caseDialog.showModal();
 }));
 document.getElementById('case-close').onclick = () => caseDialog.close();
